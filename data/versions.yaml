@@ -1,0 +1,97 @@
+# 阅读（Legado）第三方版本清单，全仓库唯一数据源。
+# 改完运行 `python scripts/render.py` 生成两份 README。
+#
+# released 一律填 GitHub Release 的发布时间，不填仓库最后提交时间。
+
+meta:
+  last_checked: 2026-11-06      # 上次人工核对日期，务必和实际核对时间一致
+  active_within_days: 60        # 60 天内有发版 = 活跃
+  dormant_after_days: 180       # 超过 180 天没发版 = 停更
+  checked_line_until: 2027-02-06  # README 顶部「最后核对」行的保留期限，过期后删掉本字段
+
+groups:
+  - id: builds
+    zh: 版本对照
+    en: Builds
+
+variants:
+  # ---------- 按最近发布倒序，新增条目请放到对应位置 ----------
+  - id: md3
+    group: builds
+    name: legado-with-MD3
+    platform: Android
+    version: 3.26.23
+    released: 2026-11-04
+    url: https://github.com/HapeLee/legado-with-MD3/releases
+    zh_note: MD3 新界面，包名不同，能和原版并存
+    en_note: MD3 redesign; different package name, coexists with the original
+
+  - id: huajideshutiao
+    group: builds
+    name: huajideshutiao
+    platform: Android
+    version: 3.26.110111
+    released: 2026-11-01
+    url: https://github.com/huajideshutiao/legado/releases
+    zh_note: 跨平台重写在推进，适合关注，不建议当主力
+    en_note: Cross-platform rewrite in progress; worth watching, not a daily driver
+
+  - id: harmony
+    group: builds
+    name: legado-Harmony
+    platform: 鸿蒙
+    platform_en: HarmonyOS
+    version: V1.0.6.218
+    released: 2026-10-26
+    url: https://github.com/mgz0227/legado-Harmony/releases
+    zh_note: 鸿蒙原生，目前没有第二个选择
+    en_note: Native HarmonyOS client, the only option so far
+
+  - id: legadoteam
+    group: builds
+    name: LegadoTeam
+    platform: Android
+    version: 3.26101819
+    released: 2026-10-18
+    url: https://github.com/LegadoTeam/legado/releases
+    zh_note: 最接近原版，改动克制
+    en_note: Closest to the original, restrained changes
+    prerelease:
+      version: 3.26110117
+      released: 2026-11-01
+      zh_label: beta 通道
+      en_label: beta channel
+
+  - id: legadot
+    group: builds
+    name: legadoT
+    platform: Android
+    version: 3.26.081812
+    released: 2026-08-18
+    url: https://github.com/skybbk1001/legadoT/releases
+    zh_note: 书架能定时自动更新，更新不勤
+    en_note: Scheduled bookshelf refresh; releases are infrequent
+    prerelease:
+      version: 3.26.102814
+      released: 2026-10-28
+
+  - id: tauri
+    group: builds
+    name: Legado-Tauri
+    platform: Windows / macOS / Linux
+    version: 0.9.11
+    released: 2026-05-28
+    url: https://github.com/LegadoTeam/Legado-Tauri-Release/releases
+    zh_note: 电脑上跑的分支，至今只有预发布
+    en_note: Desktop branch, pre-release only so far
+    only_prerelease: true
+
+  - id: legadoe
+    group: builds
+    name: legado-E（Sigma）
+    platform: Android
+    version: 3.26.030717
+    released: 2026-03-07
+    url: https://github.com/Luoyacheng/legado-E/releases
+    zh_note: 另一条技术路线，半年多没发版
+    en_note: A different technical direction; no release for over half a year
