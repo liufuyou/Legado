@@ -2,9 +2,18 @@
 # -*- coding: utf-8 -*-
 """从 data/versions.yaml 生成 README.md 与 README.en.md。
 
+改版本只动 data/versions.yaml。README 是产物，手改会在下次生成时被覆盖。
+
 用法:
     python scripts/render.py           生成
     python scripts/render.py --check   只校验是否与清单一致
+
+约定:
+    - version 照抄 Release 标签，不要自己改格式，渲染时才统一去掉前导 v
+    - released 填 Release 发布时间，不是仓库最后提交时间
+    - group 必须是 groups 里定义过的 id，章节顺序就是 groups 的顺序
+    - variants 的书写顺序就是表格行序，不自动排序
+    - 推上去之后 CI 会跑 --check，手改 README 会直接失败
 """
 
 from __future__ import annotations
@@ -23,7 +32,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "versions.yaml"
-REPO = "liufuyou/legado-builds"
+REPO = "liufuyou/Legado"
 
 TITLE = {
     "zh": "阅读（Legado）第三方版本",
@@ -32,6 +41,10 @@ TITLE = {
 TAGLINE = {
     "zh": "官方仓库清空后，还在更新的第三方分支都在这。",
     "en": "Third-party forks that still ship releases after the official repo was emptied.",
+}
+STAR_CTA = {
+    "zh": "⭐️star 支持，感谢！",
+    "en": "⭐️ star for support, thank you!",
 }
 
 STATUS_LABEL = {
@@ -72,6 +85,11 @@ def sorted_variants(data: dict) -> list[dict]:
         key=lambda v: parse_date(v.get("released")) or date.min,
         reverse=True,
     )
+
+
+def star_para(lang: str) -> str:
+    """求星入口。GitHub 没有能直接完成 star 的 GET 地址，这里只负责把人送到 Star 按钮所在的页面。"""
+    return f'<p align="center"><a href="https://github.com/{REPO}">{STAR_CTA[lang]}</a></p>'
 
 
 def build_table(data: dict, lang: str) -> list[str]:
@@ -133,6 +151,8 @@ def build_zh(data: dict) -> list[str]:
         f"# {TITLE['zh']}",
         "",
         f"<p align=\"center\">{TAGLINE['zh']}</p>",
+        "",
+        star_para("zh"),
         "",
     ]
     if not (meta.get("checked_line_until") and anchor > parse_date(meta["checked_line_until"])):
@@ -206,7 +226,7 @@ def build_zh(data: dict) -> list[str]:
         "- 安装包的安全性、可用性由使用者自行判断，本页不作背书。",
         "- 请遵守所在地法律法规，仅供个人学习使用。",
         "",
-        "维护与变更：[维护说明](./MAINTAINING.md) · [变更记录](./CHANGELOG.md) · [贡献说明](./CONTRIBUTING.md)",
+        "维护与变更：[变更记录](./CHANGELOG.md) · [贡献说明](./CONTRIBUTING.md)",
         "",
     ]
     return out
@@ -228,6 +248,8 @@ def build_en(data: dict) -> list[str]:
         f"# {TITLE['en']}",
         "",
         f"<p align=\"center\">{TAGLINE['en']}</p>",
+        "",
+        star_para("en"),
         "",
     ]
     if not (meta.get("checked_line_until") and anchor > parse_date(meta["checked_line_until"])):
@@ -305,7 +327,7 @@ def build_en(data: dict) -> list[str]:
         "- Safety and usability of each build are for the user to judge; no endorsement is implied.",
         "- Follow the laws of your jurisdiction. For personal study only.",
         "",
-        "Maintenance: [Maintaining](./MAINTAINING.md) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)",
+        "Maintenance: [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)",
         "",
     ]
     return out

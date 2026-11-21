@@ -2,6 +2,8 @@
 
 <p align="center">Third-party forks that still ship releases after the official repo was emptied.</p>
 
+<p align="center"><a href="https://github.com/liufuyou/Legado">⭐️ star for support, thank you!</a></p>
+
 **Last checked 2026-11-06** ｜ 7 builds, 4 updated within 60 days
 
 **Contents**: [Why this list](#why-this-list) · [Builds](#builds) · [Which MD3 package](#which-md3-package) · [Before you install](#before-you-install) · [Switching and migrating](#switching-and-migrating) · [FAQ](#faq) · [Disclaimer](#disclaimer)
@@ -69,4 +71,4 @@ Take `arm64-v8a` unless the device is very old; 32-bit builds are only needed on
 - Safety and usability of each build are for the user to judge; no endorsement is implied.
 - Follow the laws of your jurisdiction. For personal study only.
 
-Maintenance: [Maintaining](./MAINTAINING.md) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
+Maintenance: [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
