@@ -1,10 +1,10 @@
 # 阅读（Legado）第三方版本
 
-<p align="center">官方仓库清空后，还在更新的第三方分支都在这。</p>
+<p align="center">官方仓库清空后，社区接手的分支都在这：哪些还在发版、哪个适合谁。</p>
 
 <p align="center"><a href="https://github.com/liufuyou/Legado">⭐️star 支持，感谢！</a></p>
 
-**最后核对 2026-11-06** ｜ 7 个版本，4 个近 60 天内有更新
+**最后核对 2027-01-01** ｜ 7 个版本，5 个近 60 天内有更新
 
 **目录**：[为什么有这份清单](#为什么有这份清单) · [版本对照](#版本对照) · [MD3 怎么选包](#md3-怎么选包) · [装之前要知道的三件事](#装之前要知道的三件事) · [换版本与迁移](#换版本与迁移) · [常见问题](#常见问题) · [免责声明](#免责声明)
 
@@ -12,7 +12,7 @@
 
 原仓库 `gedoor/legado` 已在 2026 年清空：代码、发行版、标签全删，只留一份公告。作者称项目涉及侵权、已承担相应法律责任，并劝停止传播。
 
-官方停更之后，接手的是社区分支。这份清单只做一件事：把还在发版的列出来，说清楚每个是给谁用的。
+官方停更之后，接手的是社区分支。这份清单只做一件事：把社区分支都列出来，标清哪些还在发版、哪些已经慢下来或停了，以及每个适合谁。
 
 本页不提供安装包，只指向各分支自己的 Releases。
 
@@ -22,13 +22,13 @@
 
 | 版本 | 平台 | 最新版本 | 最近更新 | 适合谁 |
 |---|---|---|---|---|
-| [legado-with-MD3](https://github.com/HapeLee/legado-with-MD3/releases) | Android | 3.26.23 | 2026-11-04 | MD3 新界面，包名不同，能和原版并存 |
-| [huajideshutiao](https://github.com/huajideshutiao/legado/releases) | Android | 3.26.110111 | 2026-11-01 | 跨平台重写在推进，适合关注，不建议当主力 |
-| [legado-Harmony](https://github.com/mgz0227/legado-Harmony/releases) | 鸿蒙 | V1.0.6.218 | 2026-10-26 | 鸿蒙原生，目前没有第二个选择 |
-| [LegadoTeam](https://github.com/LegadoTeam/legado/releases) | Android | 3.26101819<br><sub>beta 通道 3.26110117</sub> | 2026-10-18 | 最接近原版，改动克制 |
-| [legadoT](https://github.com/skybbk1001/legadoT/releases) | Android | 3.26.081812<br><sub>预发布 3.26.102814</sub> | 2026-08-18<br><sub>更新较少 · 80 天</sub> | 书架能定时自动更新，更新不勤 |
-| [Legado-Tauri](https://github.com/LegadoTeam/Legado-Tauri-Release/releases)<br><sub>仅预发布</sub> | Windows / macOS / Linux | 0.9.11 | 2026-05-28<br><sub>更新较少 · 162 天</sub> | 电脑上跑的分支，至今只有预发布 |
-| [legado-E（Sigma）](https://github.com/Luoyacheng/legado-E/releases) | Android | 3.26.030717 | 2026-03-07<br><sub>停更 · 244 天</sub> | 另一条技术路线，半年多没发版 |
+| [legado-with-MD3](https://github.com/HapeLee/legado-with-MD3/releases) | Android | 3.26.34<br><sub>beta 通道 3.26.35-beta.1 · 2026-12-31</sub> | 2026-12-05 | MD3 新界面，包名不同，能和原版并存 |
+| [LegadoTeam](https://github.com/LegadoTeam/legado/releases) | Android | 3.26123120<br><sub>beta 通道 3.26123113 · 2026-12-31</sub> | 2026-12-31 | 最接近原版，改动克制 |
+| [legadoT](https://github.com/skybbk1001/legadoT/releases) | Android | 3.26.120402<br><sub>beta 通道 3.26.123113 · 2026-12-31</sub> | 2026-12-03 | 书架能定时自动更新 |
+| [huajideshutiao](https://github.com/huajideshutiao/legado/releases) | Android | 3.26.120121<br><sub>beta 通道 3.26.12251710 · 2026-12-25</sub> | 2026-12-01 | 跨平台重写在推进，适合关注，不建议当主力 |
+| [legado-E（Sigma）](https://github.com/Luoyacheng/legado-E/releases) | Android | 3.26.030717<br><sub>beta 通道 3.26.122502 · 2026-12-24</sub> | 2026-03-07 | 另一条技术路线，稳定版久未更新，beta 还在发 |
+| [legado-Harmony](https://github.com/mgz0227/legado-Harmony/releases) | 鸿蒙 | V1.0.6.218 | 2026-10-26<br><sub>更新较少 · 67 天</sub> | 鸿蒙原生，目前没有第二个选择 |
+| [Legado-Tauri](https://github.com/LegadoTeam/Legado-Tauri-Release/releases)<br><sub>仅预发布</sub> | Windows / macOS / Linux | 0.9.11 | 2026-05-28<br><sub>停更 · 218 天</sub> | 电脑上跑的分支，至今只有预发布 |
 
 ## MD3 怎么选包
 
@@ -71,4 +71,4 @@
 - 安装包的安全性、可用性由使用者自行判断，本页不作背书。
 - 请遵守所在地法律法规，仅供个人学习使用。
 
-维护与变更：[变更记录](./CHANGELOG.md) · [贡献说明](./CONTRIBUTING.md)
+发现版本过期或链接失效，欢迎[开 Issue](https://github.com/liufuyou/Legado/issues) 告诉作者。

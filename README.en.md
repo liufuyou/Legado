@@ -1,10 +1,10 @@
 # Legado third-party builds
 
-<p align="center">Third-party forks that still ship releases after the official repo was emptied.</p>
+<p align="center">Community forks that took over after the official repo was emptied: which ones still ship, and who each is for.</p>
 
 <p align="center"><a href="https://github.com/liufuyou/Legado">⭐️ star for support, thank you!</a></p>
 
-**Last checked 2026-11-06** ｜ 7 builds, 4 updated within 60 days
+**Last checked 2027-01-01** ｜ 7 builds, 5 updated within 60 days
 
 **Contents**: [Why this list](#why-this-list) · [Builds](#builds) · [Which MD3 package](#which-md3-package) · [Before you install](#before-you-install) · [Switching and migrating](#switching-and-migrating) · [FAQ](#faq) · [Disclaimer](#disclaimer)
 
@@ -12,7 +12,7 @@
 
 The original repo `gedoor/legado` was emptied in 2026: code, releases and tags all deleted, leaving only a notice. The author said the project involved infringement, accepted legal responsibility, and asked people to stop distributing it.
 
-Since then, community forks have kept shipping. This list does one thing: show which ones still release, and who each one is for.
+Since then, community forks have taken over. This list does one thing: show each fork, which ones still release, which have slowed down or stopped, and who each one is for.
 
 No installers are hosted here — every link goes to that fork's own Releases page.
 
@@ -22,13 +22,13 @@ Newest release first. **"Released" is the release date, not the last commit date
 
 | Build | Platform | Latest | Released | Who it suits |
 |---|---|---|---|---|
-| [legado-with-MD3](https://github.com/HapeLee/legado-with-MD3/releases) | Android | 3.26.23 | 2026-11-04 | MD3 redesign; different package name, coexists with the original |
-| [huajideshutiao](https://github.com/huajideshutiao/legado/releases) | Android | 3.26.110111 | 2026-11-01 | Cross-platform rewrite in progress; worth watching, not a daily driver |
-| [legado-Harmony](https://github.com/mgz0227/legado-Harmony/releases) | HarmonyOS | V1.0.6.218 | 2026-10-26 | Native HarmonyOS client, the only option so far |
-| [LegadoTeam](https://github.com/LegadoTeam/legado/releases) | Android | 3.26101819<br><sub>beta channel 3.26110117</sub> | 2026-10-18 | Closest to the original, restrained changes |
-| [legadoT](https://github.com/skybbk1001/legadoT/releases) | Android | 3.26.081812<br><sub>pre-release 3.26.102814</sub> | 2026-08-18<br><sub>Less active · 80 d</sub> | Scheduled bookshelf refresh; releases are infrequent |
-| [Legado-Tauri](https://github.com/LegadoTeam/Legado-Tauri-Release/releases)<br><sub>pre-release only</sub> | Windows / macOS / Linux | 0.9.11 | 2026-05-28<br><sub>Less active · 162 d</sub> | Desktop branch, pre-release only so far |
-| [legado-E（Sigma）](https://github.com/Luoyacheng/legado-E/releases) | Android | 3.26.030717 | 2026-03-07<br><sub>Dormant · 244 d</sub> | A different technical direction; no release for over half a year |
+| [legado-with-MD3](https://github.com/HapeLee/legado-with-MD3/releases) | Android | 3.26.34<br><sub>beta channel 3.26.35-beta.1 · 2026-12-31</sub> | 2026-12-05 | MD3 redesign; different package name, coexists with the original |
+| [LegadoTeam](https://github.com/LegadoTeam/legado/releases) | Android | 3.26123120<br><sub>beta channel 3.26123113 · 2026-12-31</sub> | 2026-12-31 | Closest to the original, restrained changes |
+| [legadoT](https://github.com/skybbk1001/legadoT/releases) | Android | 3.26.120402<br><sub>beta channel 3.26.123113 · 2026-12-31</sub> | 2026-12-03 | Scheduled bookshelf refresh |
+| [huajideshutiao](https://github.com/huajideshutiao/legado/releases) | Android | 3.26.120121<br><sub>beta channel 3.26.12251710 · 2026-12-25</sub> | 2026-12-01 | Cross-platform rewrite in progress; worth watching, not a daily driver |
+| [legado-E（Sigma）](https://github.com/Luoyacheng/legado-E/releases) | Android | 3.26.030717<br><sub>beta channel 3.26.122502 · 2026-12-24</sub> | 2026-03-07 | A different direction; stable line is old, beta still ships |
+| [legado-Harmony](https://github.com/mgz0227/legado-Harmony/releases) | HarmonyOS | V1.0.6.218 | 2026-10-26<br><sub>Less active · 67 d</sub> | Native HarmonyOS client, the only option so far |
+| [Legado-Tauri](https://github.com/LegadoTeam/Legado-Tauri-Release/releases)<br><sub>pre-release only</sub> | Windows / macOS / Linux | 0.9.11 | 2026-05-28<br><sub>Dormant · 218 d</sub> | Desktop branch, pre-release only so far |
 
 ## Which MD3 package
 
@@ -71,4 +71,4 @@ Take `arm64-v8a` unless the device is very old; 32-bit builds are only needed on
 - Safety and usability of each build are for the user to judge; no endorsement is implied.
 - Follow the laws of your jurisdiction. For personal study only.
 
-Maintenance: [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
+Spotted an outdated release or a dead link? [Open an issue](https://github.com/liufuyou/Legado/issues).

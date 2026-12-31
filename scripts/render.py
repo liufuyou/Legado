@@ -9,11 +9,10 @@
     python scripts/render.py --check   只校验是否与清单一致
 
 约定:
-    - version 照抄 Release 标签，不要自己改格式，渲染时才统一去掉前导 v
+    - version 照抄 Release 标签，不要自己改格式
     - released 填 Release 发布时间，不是仓库最后提交时间
     - group 必须是 groups 里定义过的 id，章节顺序就是 groups 的顺序
-    - variants 的书写顺序就是表格行序，不自动排序
-    - 推上去之后 CI 会跑 --check，手改 README 会直接失败
+    - 表格按最近一次发版（含 prerelease）倒序
 """
 
 from __future__ import annotations
@@ -21,6 +20,7 @@ from __future__ import annotations
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -39,8 +39,8 @@ TITLE = {
     "en": "Legado third-party builds",
 }
 TAGLINE = {
-    "zh": "官方仓库清空后，还在更新的第三方分支都在这。",
-    "en": "Third-party forks that still ship releases after the official repo was emptied.",
+    "zh": "官方仓库清空后，社区接手的分支都在这：哪些还在发版、哪个适合谁。",
+    "en": "Community forks that took over after the official repo was emptied: which ones still ship, and who each is for.",
 }
 STAR_CTA = {
     "zh": "⭐️star 支持，感谢！",
@@ -79,10 +79,19 @@ def cell(text) -> str:
     return str(text).replace("|", "\\|")
 
 
+def activity_date(variant: dict) -> date | None:
+    dates = [parse_date(variant.get("released"))]
+    pre = variant.get("prerelease") or {}
+    if pre.get("released"):
+        dates.append(parse_date(pre.get("released")))
+    dates = [d for d in dates if d is not None]
+    return max(dates) if dates else None
+
+
 def sorted_variants(data: dict) -> list[dict]:
     return sorted(
         data["variants"],
-        key=lambda v: parse_date(v.get("released")) or date.min,
+        key=lambda v: activity_date(v) or date.min,
         reverse=True,
     )
 
@@ -106,8 +115,10 @@ def build_table(data: dict, lang: str) -> list[str]:
 
     for v in sorted_variants(data):
         released = parse_date(v.get("released"))
-        status = status_of(released, anchor, active_days, dormant_days)
-        age = (anchor - released).days if released else None
+        pre = v.get("prerelease") or {}
+        latest = activity_date(v) or released
+        status = status_of(latest, anchor, active_days, dormant_days)
+        age = (anchor - latest).days if latest else None
 
         name = f"[{v['name']}]({v['url']})"
         if v.get("only_prerelease"):
@@ -115,11 +126,12 @@ def build_table(data: dict, lang: str) -> list[str]:
             name = f"{name}<br><sub>{mark}</sub>"
 
         ver = cell(v.get("version"))
-        pre = v.get("prerelease") or {}
         if pre.get("version"):
             label = pre.get("zh_label") if lang == "zh" else pre.get("en_label")
             label = label or ("预发布" if lang == "zh" else "pre-release")
-            ver = f"{ver}<br><sub>{label} {pre['version']}</sub>"
+            pre_date = parse_date(pre.get("released"))
+            suffix = f" · {pre_date.isoformat()}" if pre_date else ""
+            ver = f"{ver}<br><sub>{label} {pre['version']}{suffix}</sub>"
 
         updated = released.isoformat() if released else "—"
         if status != "active" and age is not None:
@@ -144,7 +156,7 @@ def build_zh(data: dict) -> list[str]:
     active = sum(
         1
         for v in variants
-        if status_of(parse_date(v.get("released")), anchor, active_days, dormant_days) == "active"
+        if status_of(activity_date(v), anchor, active_days, dormant_days) == "active"
     )
 
     out = [
@@ -155,9 +167,8 @@ def build_zh(data: dict) -> list[str]:
         star_para("zh"),
         "",
     ]
-    if not (meta.get("checked_line_until") and anchor > parse_date(meta["checked_line_until"])):
-        out.append(f"**最后核对 {anchor.isoformat()}** ｜ {len(variants)} 个版本，{active} 个近 {active_days} 天内有更新")
-        out.append("")
+    out.append(f"**最后核对 {anchor.isoformat()}** ｜ {len(variants)} 个版本，{active} 个近 {active_days} 天内有更新")
+    out.append("")
     out += [
         "**目录**：[为什么有这份清单](#为什么有这份清单) · [版本对照](#版本对照) · "
         "[MD3 怎么选包](#md3-怎么选包) · [装之前要知道的三件事](#装之前要知道的三件事) · "
@@ -168,8 +179,8 @@ def build_zh(data: dict) -> list[str]:
         "原仓库 `gedoor/legado` 已在 2026 年清空：代码、发行版、标签全删，只留一份公告。"
         "作者称项目涉及侵权、已承担相应法律责任，并劝停止传播。",
         "",
-        "官方停更之后，接手的是社区分支。这份清单只做一件事：把还在发版的列出来，"
-        "说清楚每个是给谁用的。",
+        "官方停更之后，接手的是社区分支。这份清单只做一件事：把社区分支都列出来，"
+        "标清哪些还在发版、哪些已经慢下来或停了，以及每个适合谁。",
         "",
         "本页不提供安装包，只指向各分支自己的 Releases。",
         "",
@@ -226,7 +237,7 @@ def build_zh(data: dict) -> list[str]:
         "- 安装包的安全性、可用性由使用者自行判断，本页不作背书。",
         "- 请遵守所在地法律法规，仅供个人学习使用。",
         "",
-        "维护与变更：[变更记录](./CHANGELOG.md) · [贡献说明](./CONTRIBUTING.md)",
+        f"发现版本过期或链接失效，欢迎[开 Issue](https://github.com/{REPO}/issues) 告诉作者。",
         "",
     ]
     return out
@@ -241,7 +252,7 @@ def build_en(data: dict) -> list[str]:
     active = sum(
         1
         for v in variants
-        if status_of(parse_date(v.get("released")), anchor, active_days, dormant_days) == "active"
+        if status_of(activity_date(v), anchor, active_days, dormant_days) == "active"
     )
 
     out = [
@@ -252,9 +263,8 @@ def build_en(data: dict) -> list[str]:
         star_para("en"),
         "",
     ]
-    if not (meta.get("checked_line_until") and anchor > parse_date(meta["checked_line_until"])):
-        out.append(f"**Last checked {anchor.isoformat()}** ｜ {len(variants)} builds, {active} updated within {active_days} days")
-        out.append("")
+    out.append(f"**Last checked {anchor.isoformat()}** ｜ {len(variants)} builds, {active} updated within {active_days} days")
+    out.append("")
     out += [
         "**Contents**: [Why this list](#why-this-list) · [Builds](#builds) · "
         "[Which MD3 package](#which-md3-package) · [Before you install](#before-you-install) · "
@@ -266,8 +276,8 @@ def build_en(data: dict) -> list[str]:
         "leaving only a notice. The author said the project involved infringement, accepted legal "
         "responsibility, and asked people to stop distributing it.",
         "",
-        "Since then, community forks have kept shipping. This list does one thing: show which ones "
-        "still release, and who each one is for.",
+        "Since then, community forks have taken over. This list does one thing: show each fork, "
+        "which ones still release, which have slowed down or stopped, and who each one is for.",
         "",
         "No installers are hosted here — every link goes to that fork's own Releases page.",
         "",
@@ -327,7 +337,7 @@ def build_en(data: dict) -> list[str]:
         "- Safety and usability of each build are for the user to judge; no endorsement is implied.",
         "- Follow the laws of your jurisdiction. For personal study only.",
         "",
-        "Maintenance: [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)",
+        f"Spotted an outdated release or a dead link? [Open an issue](https://github.com/{REPO}/issues).",
         "",
     ]
     return out
@@ -335,24 +345,87 @@ def build_en(data: dict) -> list[str]:
 
 def validate(data: dict) -> None:
     problems: list[str] = []
-    groups = {g["id"] for g in data.get("groups", [])}
-    seen: set[str] = set()
-    required = ("id", "group", "name", "platform", "version", "released", "url")
-    for v in data.get("variants", []):
+    groups = {g.get("id") for g in data.get("groups") or [] if isinstance(g, dict)}
+    if not groups:
+        problems.append("groups 不能为空")
+
+    meta = data.get("meta") or {}
+    anchor = None
+    try:
+        anchor = parse_date(meta.get("last_checked"))
+    except ValueError:
+        problems.append("meta.last_checked 不是 YYYY-MM-DD 格式")
+    if anchor is None:
+        problems.append("meta.last_checked 缺失")
+    elif anchor > date.today():
+        problems.append("meta.last_checked 晚于今天，核对日期不能填未来")
+
+    try:
+        active_days = int(meta.get("active_within_days", 60))
+        dormant_days = int(meta.get("dormant_after_days", 180))
+    except (TypeError, ValueError):
+        problems.append("meta.active_within_days / dormant_after_days 必须是整数")
+    else:
+        if not (0 < active_days < dormant_days):
+            problems.append("meta 的活跃/停更天数必须为正数，且 active_within_days < dormant_after_days")
+
+    seen_ids: set = set()
+    seen_names: set = set()
+    seen_urls: set = set()
+    required = ("id", "group", "name", "platform", "version", "released", "url", "zh_note", "en_note")
+    for v in data.get("variants") or []:
+        vid = v.get("id", "?")
         missing = [k for k in required if not v.get(k)]
         if missing:
-            problems.append(f"{v.get('id', '?')}: 缺字段 {', '.join(missing)}")
-        if v.get("id") in seen:
-            problems.append(f"{v['id']}: id 重复")
-        seen.add(v.get("id"))
+            problems.append(f"{vid}: 缺字段 {', '.join(missing)}")
+        if v.get("id") in seen_ids:
+            problems.append(f"{vid}: id 重复")
+        seen_ids.add(v.get("id"))
+        if v.get("name") in seen_names:
+            problems.append(f"{vid}: name 重复")
+        seen_names.add(v.get("name"))
+        if v.get("url") in seen_urls:
+            problems.append(f"{vid}: url 重复")
+        seen_urls.add(v.get("url"))
         if v.get("group") not in groups:
-            problems.append(f"{v.get('id')}: 分组 {v.get('group')} 未在 groups 中定义")
-        if not str(v.get("url", "")).startswith("https://"):
-            problems.append(f"{v.get('id')}: url 必须是 https")
+            problems.append(f"{vid}: 分组 {v.get('group')} 未在 groups 中定义")
+
+        parsed = urlsplit(str(v.get("url", "")))
+        if parsed.scheme != "https" or not parsed.netloc:
+            problems.append(f"{vid}: url 必须是 https 完整地址")
+
+        if not isinstance(v.get("version"), str):
+            problems.append(f"{vid}: version 必须是字符串（加引号，避免被 YAML 当成小数）")
+        platform = str(v.get("platform") or "")
+        if any(ord(ch) > 127 for ch in platform) and not v.get("platform_en"):
+            problems.append(f"{vid}: platform 含中文时必须同时提供 platform_en")
+
         try:
-            parse_date(v.get("released"))
+            released = parse_date(v.get("released"))
+            if released and anchor and released > anchor:
+                problems.append(f"{vid}: released 晚于 last_checked")
         except ValueError:
-            problems.append(f"{v.get('id')}: released 不是 YYYY-MM-DD 格式")
+            problems.append(f"{vid}: released 不是 YYYY-MM-DD 格式")
+
+        pre = v.get("prerelease")
+        if pre is not None:
+            if not isinstance(pre, dict) or not pre.get("version"):
+                problems.append(f"{vid}: prerelease 必须是对象且包含 version")
+            else:
+                if not isinstance(pre.get("version"), str):
+                    problems.append(f"{vid}: prerelease.version 必须是字符串")
+                try:
+                    pre_date = parse_date(pre.get("released"))
+                    if pre_date is None:
+                        problems.append(f"{vid}: prerelease 缺少 released")
+                    elif anchor and pre_date > anchor:
+                        problems.append(f"{vid}: prerelease.released 晚于 last_checked")
+                except ValueError:
+                    problems.append(f"{vid}: prerelease.released 不是 YYYY-MM-DD 格式")
+                for key in ("zh_label", "en_label"):
+                    if key in pre and not str(pre[key]).strip():
+                        problems.append(f"{vid}: prerelease.{key} 不能为空")
+
     if problems:
         print("清单有问题：")
         for p in problems:

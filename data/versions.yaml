@@ -1,13 +1,11 @@
-# 阅读（Legado）第三方版本清单，全仓库唯一数据源。
-# 改完运行 `python scripts/render.py` 生成两份 README。
-#
-# released 一律填 GitHub Release 的发布时间，不填仓库最后提交时间。
+# 阅读（Legado）第三方版本清单。
+# released 填 GitHub Release 的发布时间，不填仓库最后提交时间。
+# version 照抄 Release 标签，不带前导 v。
 
 meta:
-  last_checked: 2026-11-06      # 上次人工核对日期，务必和实际核对时间一致
+  last_checked: 2027-01-01      # 上次核对日期，与实际核对时间一致
   active_within_days: 60        # 60 天内有发版 = 活跃
   dormant_after_days: 180       # 超过 180 天没发版 = 停更
-  checked_line_until: 2027-02-06  # README 顶部「最后核对」行的保留期限，过期后删掉本字段
 
 groups:
   - id: builds
@@ -20,28 +18,38 @@ variants:
     group: builds
     name: legado-with-MD3
     platform: Android
-    version: 3.26.23
-    released: 2026-11-04
+    version: "3.26.34"
+    released: 2026-12-05
     url: https://github.com/HapeLee/legado-with-MD3/releases
     zh_note: MD3 新界面，包名不同，能和原版并存
     en_note: MD3 redesign; different package name, coexists with the original
+    prerelease:
+      version: "3.26.35-beta.1"
+      released: 2026-12-31
+      zh_label: beta 通道
+      en_label: beta channel
 
   - id: huajideshutiao
     group: builds
     name: huajideshutiao
     platform: Android
-    version: 3.26.110111
-    released: 2026-11-01
+    version: "3.26.120121"
+    released: 2026-12-01
     url: https://github.com/huajideshutiao/legado/releases
     zh_note: 跨平台重写在推进，适合关注，不建议当主力
     en_note: Cross-platform rewrite in progress; worth watching, not a daily driver
+    prerelease:
+      version: "3.26.12251710"
+      released: 2026-12-25
+      zh_label: beta 通道
+      en_label: beta channel
 
   - id: harmony
     group: builds
     name: legado-Harmony
     platform: 鸿蒙
     platform_en: HarmonyOS
-    version: V1.0.6.218
+    version: "V1.0.6.218"
     released: 2026-10-26
     url: https://github.com/mgz0227/legado-Harmony/releases
     zh_note: 鸿蒙原生，目前没有第二个选择
@@ -51,14 +59,14 @@ variants:
     group: builds
     name: LegadoTeam
     platform: Android
-    version: 3.26101819
-    released: 2026-10-18
+    version: "3.26123120"
+    released: 2026-12-31
     url: https://github.com/LegadoTeam/legado/releases
     zh_note: 最接近原版，改动克制
     en_note: Closest to the original, restrained changes
     prerelease:
-      version: 3.26110117
-      released: 2026-11-01
+      version: "3.26123113"
+      released: 2026-12-31
       zh_label: beta 通道
       en_label: beta channel
 
@@ -66,20 +74,22 @@ variants:
     group: builds
     name: legadoT
     platform: Android
-    version: 3.26.081812
-    released: 2026-08-18
+    version: "3.26.120402"
+    released: 2026-12-03
     url: https://github.com/skybbk1001/legadoT/releases
-    zh_note: 书架能定时自动更新，更新不勤
-    en_note: Scheduled bookshelf refresh; releases are infrequent
+    zh_note: 书架能定时自动更新
+    en_note: Scheduled bookshelf refresh
     prerelease:
-      version: 3.26.102814
-      released: 2026-10-28
+      version: "3.26.123113"
+      released: 2026-12-31
+      zh_label: beta 通道
+      en_label: beta channel
 
   - id: tauri
     group: builds
     name: Legado-Tauri
     platform: Windows / macOS / Linux
-    version: 0.9.11
+    version: "0.9.11"
     released: 2026-05-28
     url: https://github.com/LegadoTeam/Legado-Tauri-Release/releases
     zh_note: 电脑上跑的分支，至今只有预发布
@@ -90,8 +100,13 @@ variants:
     group: builds
     name: legado-E（Sigma）
     platform: Android
-    version: 3.26.030717
+    version: "3.26.030717"
     released: 2026-03-07
     url: https://github.com/Luoyacheng/legado-E/releases
-    zh_note: 另一条技术路线，半年多没发版
-    en_note: A different technical direction; no release for over half a year
+    zh_note: 另一条技术路线，稳定版久未更新，beta 还在发
+    en_note: A different direction; stable line is old, beta still ships
+    prerelease:
+      version: "3.26.122502"
+      released: 2026-12-24
+      zh_label: beta 通道
+      en_label: beta channel
